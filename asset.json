@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "drawer-slide",
+  "title": "Drawer slide",
+  "description": "One adjustable metal drawer slide for Blender, with rollers, as fitted to desks and cupboards.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/drawer-slide",
+  "tags": [
+    "cabinet",
+    "desk",
+    "drawer",
+    "furniture",
+    "hardware",
+    "metal",
+    "modern",
+    "steel"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
