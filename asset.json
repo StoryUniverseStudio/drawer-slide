@@ -1,25 +1,93 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "drawer-slide",
   "title": "Drawer slide",
   "description": "One adjustable metal drawer slide for Blender, with rollers, as fitted to desks and cupboards.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/drawer-slide",
-  "tags": [
-    "cabinet",
-    "desk",
-    "drawer",
-    "furniture",
-    "hardware",
-    "metal",
-    "modern",
-    "steel"
-  ],
+  "tags": ["cabinet", "desk", "drawer", "furniture", "hardware", "metal", "modern", "steel"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {
+      "id": "right-cabinet-slide",
+      "name": "Right cabinet slide",
+      "offer": {"kind": "node_group", "name": "Drawer slide"},
+      "settings": {"Seed": 1, "Part": "Cabinet half"}
+    },
+    {
+      "id": "right-drawer-half",
+      "name": "Right drawer half",
+      "offer": {"kind": "node_group", "name": "Drawer slide"},
+      "settings": {"Seed": 2, "Part": "Drawer half"}
+    },
+    {
+      "id": "left-cabinet-slide",
+      "name": "Left cabinet slide",
+      "offer": {"kind": "node_group", "name": "Drawer slide"},
+      "settings": {"Seed": 3, "Part": "Cabinet half", "Left": true}
+    },
+    {
+      "id": "left-drawer-half",
+      "name": "Left drawer half",
+      "offer": {"kind": "node_group", "name": "Drawer slide"},
+      "settings": {"Seed": 4, "Part": "Drawer half", "Left": true}
+    }
+  ],
+  "movement": [{"offer": {"kind": "node_group", "name": "Drawer slide"}, "setting": "Open", "kind": "slide"}],
+  "interface": {
+    "offers": [
+      {
+        "name": "Drawer slide",
+        "kind": "node_group",
+        "file": "Drawer slide.blend",
+        "settings": [
+          {
+            "name": "Part",
+            "type": "choice",
+            "default": "Both",
+            "choices": ["Both", "Cabinet half", "Drawer half"],
+            "description": "The half on the cabinet, the half on the drawer, or both"
+          },
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.45, "min": 0.1, "max": 1.5},
+          {
+            "name": "Open",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.2,
+            "description": "Moves the drawer half, when both are shown"
+          },
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.036, "min": 0.02, "max": 0.1},
+          {
+            "name": "Gap",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0125,
+            "min": 0.009,
+            "max": 0.05,
+            "description": "Between the cabinet and the drawer"
+          },
+          {"name": "Steel thickness", "type": "number", "unit": "m", "default": 0.0012, "min": 0.0005, "max": 0.004},
+          {"name": "Left", "type": "boolean", "default": false, "description": "For the left side of the cabinet"},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Metal", "Roller"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Drawer slide", "kind": "object", "file": "Drawer slide.blend"}
+    ]
   }
 }

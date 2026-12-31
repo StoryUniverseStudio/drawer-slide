@@ -12,7 +12,7 @@ One adjustable metal drawer slide for Blender, with rollers, as fitted to desks 
 ## Quick start
 
 1. **For an adjustable one,** open `Drawer slide.blend`, or append the **Drawer slide** object to your scene. Select it and change the settings in its **Drawer slide** modifier.
-2. **For a ready-made one,** append it from the Hero, Standard or Background file.
+2. **For a common size,** use the settings under [Common sizes](#common-sizes).
 3. Replace the placeholder materials: **Metal** and **Roller** go with [Powder coat](https://github.com/StoryUniverseStudio/powder-coat), or your own.
 
 The origin is the bottom front corner, on the cabinet wall. It runs back along +Y. Made and tested in Blender 5.3. Older versions haven't been tested.
@@ -33,7 +33,13 @@ The origin is the bottom front corner, on the cabinet wall. It runs back along +
 | Metal, Roller | The materials |
 | Detail | Hero, Standard or Background |
 
-## Ready-made
+## Common sizes
+
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "right-cabinet-slide:Hero"
+```
 
 | Object | Length |
 |---|---|
@@ -42,19 +48,15 @@ The origin is the bottom front corner, on the cabinet wall. It runs back along +
 
 They need a 12.5 mm gap on each side of the drawer.
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Where the design comes from
 
 It's a common type of roller slide. The shape and sizes are estimates, not taken from a catalogue.
 
-## Rebuilding it
+## Changing the design
 
-From this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -77,4 +79,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.0:** first version
